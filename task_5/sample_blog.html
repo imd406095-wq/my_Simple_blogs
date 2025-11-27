@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Blogs Page</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f7fb;
+            transition: 0.3s;
+        }
+
+        body.dark {
+            background: #1b1b1b;
+            color: white;
+        }
+
+        header {
+            background: linear-gradient(135deg, #d0d4d5, #131314);
+            padding: 20px;
+            color: white;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            gap: 25px;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        body.dark .sidebar {
+            background: #2c2c2c;
+        }
+
+        .blog-area {
+            flex: 1;
+        }
+
+        .post {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 0.5s forwards;
+        }
+
+        body.dark .post {
+            background: #2c2c2c;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .thumb {
+            width: 220px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .post h2 {
+            margin: 0;
+        }
+
+        .meta {
+            font-size: 13px;
+            color: gray;
+        }
+
+        .btn-read {
+            background: #4b77ff;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-read:hover {
+            background: #3558d8;
+        }
+
+        /* Dark mode toggle */
+        .toggle {
+            cursor: pointer;
+            background: #fff;
+            padding: 10px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        body.dark .toggle {
+            background: #333;
+            color: white;
+        }
+
+        /* Scroll to top */
+        #topBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 22px;
+            padding: 12px 18px;
+            font-size: 18px;
+            background: #4b77ff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* Progress bar */
+        #progress-bar {
+            width: 0%;
+            height: 5px;
+            background: #ff5f5f;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        input, select {
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        body.dark input,
+        body.dark select {
+            background: #3b3b3b;
+            color: white;
+            border: 1px solid #555;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+            .post {
+                flex-direction: column;
+            }
+            .thumb {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="progress-bar"></div>
+
+<header>
+    <h1>Simple Blogs</h1>
+    <div class="toggle" onclick="toggleDark()">🌙 / ☀</div>
+</header>
+
+<div class="container">
+    
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3>Search</h3>
+        <input type="text" id="searchInput" placeholder="Search posts..." onkeyup="filterPosts()">
+
+        <h3>Categories</h3>
+        <select id="categorySelect" onchange="filterPosts()">
+            <option value="all">All</option>
+            <option value="travel">Travel</option>
+            <option value="productivity">Productivity</option>
+            <option value="stories">Stories</option>
+            <option value="design">Design</option>
+        </select>
+    </div>
+
+
+    <!-- Blog Posts -->
+    <div class="blog-area" id="blogArea">
+
+        <!-- Post 1 -->
+        <div class="post" data-category="travel">
+            <img class="thumb" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=60&w=1000&auto=format&fit=crop" alt="beach">
+            <div>
+                <h2>Exploring the Peaceful Beaches</h2>
+                <p class="meta">By Admin • Jan 2025 • Travel</p>
+                <p>Experience calm blue waters, golden sands, and a peaceful atmosphere like never before.</p>
+                <button class="btn-read">Read →</button>
+            </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="post" data-category="productivity">
+            <img class="thumb" src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=60&w=1000&auto=format&fit=crop" alt="desk">
+            <div>
+                <h2>Boost Your Work Productivity</h2>
+                <p class="meta">By Admin • Feb 2025 • Productivity</p>
+                <p>A clean workspace leads to a clean mind. Learn how to maximize your focus instantly.</p>
+                <button class="btn-read">Read →</button>
+            </div>
+        </div>
+
+        <!-- Post 3 -->
+        <div class="post" data-category="stories">
+            <img class="thumb" src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?q=60&w=1000&auto=format&fit=crop" alt="books">
+            <div>
+                <h2>Life Stories That Inspire</h2>
+                <p class="meta">By Admin • March 2025 • Stories</p>
+                <p>Read some of the most motivating real-life stories that will make you think deeper.</p>
+                <button class="btn-read">Read →</button>
+            </div>
+        </div>
+
+        <!-- Post 4 -->
+        <div class="post" data-category="design">
+            <img class="thumb" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=60&w=1000&auto=format&fit=crop" alt="workspace">
+            <div>
+                <h2>Modern UI Design Workspace</h2>
+                <p class="meta">By Admin • April 2025 • Design</p>
+                <p>A futuristic workspace setup that boosts creativity and design thinking.</p>
+                <button class="btn-read">Read →</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<button id="topBtn" onclick="scrollTopFunc()">↑</button>
+
+
+<script>
+    // DARK MODE
+    function toggleDark() {
+        document.body.classList.toggle("dark");
+    }
+
+    // SEARCH + CATEGORY FILTER
+    function filterPosts() {
+        let search = document.getElementById("searchInput").value.toLowerCase();
+        let category = document.getElementById("categorySelect").value;
+        let posts = document.querySelectorAll(".post");
+
+        posts.forEach(post => {
+            let title = post.querySelector("h2").innerText.toLowerCase();
+            let type = post.getAttribute("data-category");
+
+            if ((title.includes(search)) && (category === "all" || category === type)) {
+                post.style.display = "flex";
+            } else {
+                post.style.display = "none";
+            }
+        });
+    }
+
+    // SCROLL TO TOP BUTTON
+    window.onscroll = function() {
+        let btn = document.getElementById("topBtn");
+        if (document.documentElement.scrollTop > 200) btn.style.display = "block";
+        else btn.style.display = "none";
+
+        let progress = document.documentElement.scrollTop /
+                       (document.documentElement.scrollHeight - document.documentElement.clientHeight) * 100;
+        document.getElementById("progress-bar").style.width = progress + "%";
+    };
+
+    function scrollTopFunc() {
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }
+</script>
+
+</body>
+</html>
